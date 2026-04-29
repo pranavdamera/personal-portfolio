@@ -1,16 +1,16 @@
-# Personal Portfolio Foundation
+# Grounded Intelligence Systems Portfolio
 
-Production-quality Next.js portfolio starter for a Computer Engineering student building AI systems across climate, healthcare, and physical-world verification.
+Polished, data-driven Next.js portfolio foundation for a Computer Engineering student building AI systems across climate/energy, healthcare, physical-world verification, and creative ML.
 
-## Stack
+## Tech Stack
 
 - Next.js App Router
 - TypeScript
 - Tailwind CSS
-- Framer Motion
 - Lucide React
+- Framer Motion (optional, installed)
 
-## Quick Start
+## Setup
 
 ```bash
 npm install
@@ -21,20 +21,33 @@ Open `http://localhost:3000`.
 
 ## Edit Content
 
-All portfolio content is in one file:
+All editable portfolio content lives in:
 
 - `data/site.ts`
 
-Update projects, reports, writing posts, timeline items, video embeds, contact links, and CTA links there without touching component logic.
+This file defines types and content for:
 
-## Routes Included
+- navigation
+- projects + project case studies
+- research items
+- experience timeline
+- demo videos
+- writing posts
+- contact links
 
-- `/` Home page with all sections
-- `/projects/[slug]` Individual project case-study pages
-- `/writing/[slug]` Individual writing pages
-- `/resume` Resume placeholder page
+## Routes
 
-## Build and Verify
+- `/` Landing page overview
+- `/projects` All projects
+- `/projects/[slug]` Individual project case study
+- `/research` Technical reports / research notes
+- `/experience` Timeline and roles
+- `/demos` Demo gallery
+- `/writing` Build logs / posts
+- `/writing/[slug]` Individual writing page
+- `/contact` Contact page
+
+## Build Checks
 
 ```bash
 npm run lint
@@ -43,9 +56,12 @@ npm run build
 
 ## Deploy to Vercel
 
-1. Push this repo to GitHub.
-2. Import the repo in Vercel.
-3. Keep defaults (`npm install`, `npm run build`, output `.next`).
+1. Push repository to GitHub.
+2. Import project in Vercel.
+3. Use default settings:
+   - Install command: `npm install`
+   - Build command: `npm run build`
+   - Output directory: `.next`
 4. Deploy.
 
-For updates, push to your connected branch and Vercel will redeploy automatically.
+Any new push to the connected branch triggers a new deployment.

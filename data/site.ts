@@ -1,45 +1,54 @@
-export type LinkItem = {
+export type NavigationItem = {
   label: string;
-  href?: string;
+  href: string;
 };
 
-export type ProjectLinkKey = "github" | "liveDemo" | "videoDemo" | "caseStudy";
+export type LinkItem = {
+  label: "Resume" | "GitHub" | "LinkedIn" | "Email";
+  href?: string;
+};
 
 export type Project = {
   slug: string;
   title: string;
-  summary: string;
-  shortDescription: string;
-  status: "Active" | "In Progress" | "Prototype" | "Exploration";
+  status: "Currently Building" | "Patent Pending / Prototype" | "MVP / Prototype" | "Prototype";
+  oneLine: string;
+  description: string;
   tags: string[];
-  links: Record<ProjectLinkKey, string | undefined>;
+  links: {
+    github?: string;
+    liveDemo?: string;
+    videoDemo?: string;
+    report?: string;
+  };
   caseStudy: {
-    oneLineSummary: string;
     problem: string;
     whyItMatters: string;
     whatIBuilt: string;
-    architecture: string;
+    systemArchitecture: string;
     techStack: string[];
     mediaPlaceholder: string;
-    resultsAndStatus: string;
+    progress: string;
     nextSteps: string;
   };
 };
 
-export type Report = {
+export type ResearchItem = {
   title: string;
-  type: "Technical Report" | "Research Note" | "Preprint";
+  type: "Technical Report" | "Research Note" | "Preprint in Progress";
   date: string;
   abstractPreview: string;
-  pdfLink?: string;
-  projectLink?: string;
+  relatedProject: string;
+  links: {
+    pdf?: string;
+    code?: string;
+  };
 };
 
 export type ExperienceItem = {
   role: string;
   organization: string;
   period: string;
-  location: string;
   summary: string;
   tags: string[];
 };
@@ -50,7 +59,7 @@ export type DemoVideo = {
   embedUrl?: string;
 };
 
-export type Post = {
+export type WritingPost = {
   slug: string;
   title: string;
   date: string;
@@ -64,323 +73,308 @@ export type Post = {
 };
 
 export const siteData = {
+  navigation: [
+    { label: "Home", href: "/" },
+    { label: "Projects", href: "/projects" },
+    { label: "Research", href: "/research" },
+    { label: "Experience", href: "/experience" },
+    { label: "Demos", href: "/demos" },
+    { label: "Writing", href: "/writing" },
+    { label: "Contact", href: "/contact" },
+  ] as NavigationItem[],
   person: {
-    name: "Your Name",
-    tagline:
-      "Computer Engineering student building AI systems for climate, healthcare, and physical-world verification.",
-    intro:
-      "I design and ship applied AI systems that connect data collection, model pipelines, and product interfaces. My focus is practical ML infrastructure and decision support tools that can be deployed in real workflows.",
-    ctaLinks: [
+    name: "Pranav Damera",
+    title: "Computer Engineering student building AI systems for the physical world.",
+    subtitle:
+      "I build full-stack ML products across climate, healthcare, music, and verification systems - combining data, models, cloud infrastructure, and clean user interfaces.",
+    currentlyBuilding:
+      "Dhara / Vanara Energy Map - ground-truth augmented geospatial intelligence for smallholder energy planning.",
+    links: [
       { label: "Resume", href: undefined },
-      { label: "GitHub", href: undefined },
+      { label: "GitHub", href: "https://github.com/pranavdamera" },
       { label: "LinkedIn", href: undefined },
       { label: "Email", href: "mailto:your-email@example.com" },
     ] as LinkItem[],
   },
+  featuredAreas: [
+    {
+      title: "Climate & Energy Intelligence",
+      description: "Geospatial and field-evidence systems for practical DER planning workflows.",
+    },
+    {
+      title: "Healthcare AI Systems",
+      description: "Remote monitoring pipelines linking patient signals to clinician decisions.",
+    },
+    {
+      title: "Physical-World Verification",
+      description: "Signal-driven integrity systems that improve trust in real-world products.",
+    },
+    {
+      title: "Creative ML / Music AI",
+      description: "Audio feedback products that convert signal features into useful instruction.",
+    },
+  ],
   projects: [
     {
       slug: "dhara-vanara-energy-map",
       title: "Dhara / Vanara Energy Map",
-      summary:
+      status: "Currently Building",
+      oneLine:
+        "Dhara is the active project under the broader Vanara climate venture direction.",
+      description:
         "Ground-truth augmented geospatial intelligence platform for smallholder farm energy planning, combining field-collected evidence, farm mapping, and site-readiness scoring for DER and agrivoltaic opportunities.",
-      shortDescription:
-        "Dhara is the active project; Vanara is the parent climate AI venture framing long-term platform direction.",
-      status: "Active",
-      tags: [
-        "Climate AI",
-        "Geospatial",
-        "DER Planning",
-        "Field Data",
-        "Site Intelligence",
-      ],
-      links: {
-        github: undefined,
-        liveDemo: undefined,
-        videoDemo: undefined,
-        caseStudy: "/projects/dhara-vanara-energy-map",
-      },
+      tags: ["FastAPI", "PostGIS", "Next.js", "Geospatial ML", "Energy", "Field Data"],
+      links: {},
       caseStudy: {
-        oneLineSummary:
-          "Dhara under the Vanara umbrella turns farm-ground evidence into geospatial site intelligence for distributed energy planning.",
         problem:
-          "Energy planning for smallholder farms is often done with incomplete data, resulting in poor siting decisions and low confidence in DER deployment readiness.",
+          "Smallholder energy planning often lacks reliable site-level evidence, making deployment decisions inconsistent and slow.",
         whyItMatters:
-          "Reliable site intelligence can improve deployment outcomes, reduce wasted surveys, and help climate interventions reach viable farm clusters faster.",
+          "Higher-quality siting decisions can reduce survey waste and improve climate-tech deployment outcomes.",
         whatIBuilt:
-          "A workflow for collecting field evidence, mapping parcels, and scoring site readiness with a structured evidence layer that supports human review.",
-        architecture:
-          "Field capture and map data ingestion feed a geospatial scoring service and storage layer, then surface in a dashboard for prioritization and auditability.",
-        techStack: [
-          "Next.js",
-          "TypeScript",
-          "FastAPI",
-          "Postgres/PostGIS",
-          "Mapbox",
-        ],
-        mediaPlaceholder:
-          "Add map screenshots, field evidence views, and a short walkthrough clip.",
-        resultsAndStatus:
-          "Project is in active build mode with site intelligence and workflow foundations in progress.",
+          "A product workflow that links field observations, farm map context, and readiness scoring in one decision layer.",
+        systemArchitecture:
+          "Field capture streams into backend services and geospatial storage, then powers scoring and dashboard views for planner review.",
+        techStack: ["FastAPI", "PostGIS", "Next.js", "Python", "TypeScript"],
+        mediaPlaceholder: "Add map screenshots, scoring views, and a field-to-dashboard video walkthrough.",
+        progress:
+          "Currently building core site intelligence workflows and improving data-review loops.",
         nextSteps:
-          "Tighten scoring calibration, improve reviewer UX, and add stronger validation loops from field-to-dashboard.",
+          "Refine scoring calibration, strengthen validation datasets, and add better planner interaction tools.",
       },
     },
     {
       slug: "goldenflow",
       title: "GoldenFlow",
-      summary:
+      status: "Patent Pending / Prototype",
+      oneLine: "Spectral signal intelligence for honey authenticity screening.",
+      description:
         "AI + NIR spectrometry system for honey authenticity screening, designed to help quality teams detect adulteration risk and create verifiable product integrity records.",
-      shortDescription:
-        "Quality screening workflow that combines spectral signal capture and ML-backed risk insights.",
-      status: "In Progress",
-      tags: ["FoodTech", "NIR", "Applied ML", "Quality Systems"],
-      links: {
-        github: undefined,
-        liveDemo: undefined,
-        videoDemo: undefined,
-        caseStudy: "/projects/goldenflow",
-      },
+      tags: ["Spectrometry", "ML", "Hardware", "Food Authenticity", "Blockchain"],
+      links: {},
       caseStudy: {
-        oneLineSummary:
-          "GoldenFlow combines low-cost spectral capture and ML inference to flag potential honey adulteration risk.",
         problem:
-          "Traditional authenticity checks can be expensive, slow, and difficult to run frequently in distributed supply chains.",
+          "Authenticity checks are often expensive and difficult to run frequently across distributed quality workflows.",
         whyItMatters:
-          "Accessible screening can improve trust, speed up triage, and support stronger product integrity records.",
+          "Lower-cost screening can improve product trust and speed up quality triage in supply chains.",
         whatIBuilt:
-          "A prototype pipeline for spectral input handling, model-driven scoring, and report-friendly outputs for quality teams.",
-        architecture:
-          "Spectral reads are transformed into feature vectors, scored by inference services, and surfaced through a lightweight operator interface.",
-        techStack: ["Python", "FastAPI", "Signal Processing", "ML Models"],
-        mediaPlaceholder:
-          "Add prototype hardware photos, signal plots, and a quick operator flow demo.",
-        resultsAndStatus:
-          "Prototype stage with model and data workflow iterating toward more robust validation.",
+          "A prototype that combines spectral capture, inference logic, and report-ready outputs for operators.",
+        systemArchitecture:
+          "Sensor readings feed preprocessing and model scoring services, then results are surfaced in an operator dashboard.",
+        techStack: ["Python", "FastAPI", "NIR Spectrometry", "ML Inference"],
+        mediaPlaceholder: "Add hardware prototype photos, spectral charts, and operator flow snippets.",
+        progress:
+          "Prototype is operational with active model/data iteration; patent process is in progress.",
         nextSteps:
-          "Expand calibration sets, improve explainability, and harden traceability exports.",
+          "Expand calibration data, improve explainability artifacts, and tighten end-to-end traceability.",
       },
     },
     {
       slug: "avhita",
       title: "Avhita",
-      summary:
+      status: "MVP / Prototype",
+      oneLine: "Continuous ECG monitoring workflow from patient app to clinician dashboard.",
+      description:
         "Remote cardiac monitoring platform with a Flutter patient app, continuous ECG streaming, FastAPI backend, and clinician dashboard for review and abnormal event detection.",
-      shortDescription:
-        "Health monitoring stack connecting patient signal streams with clinician-facing review tools.",
-      status: "In Progress",
-      tags: ["Healthcare AI", "ECG", "Flutter", "FastAPI"],
-      links: {
-        github: undefined,
-        liveDemo: undefined,
-        videoDemo: undefined,
-        caseStudy: "/projects/avhita",
-      },
+      tags: ["Flutter", "FastAPI", "ECG", "Healthcare AI", "Cloud Run"],
+      links: {},
       caseStudy: {
-        oneLineSummary:
-          "Avhita supports remote ECG workflows from patient data capture to clinician review.",
         problem:
-          "Many remote monitoring solutions struggle with continuity, alert reliability, and practical clinician workflow integration.",
+          "Remote cardiac monitoring products often struggle with stream reliability and clear clinician review workflows.",
         whyItMatters:
-          "Better continuous monitoring can improve response times and reduce blind spots between patient check-ins.",
+          "Better monitoring continuity can reduce blind spots and improve response quality in remote care.",
         whatIBuilt:
-          "An end-to-end flow with streaming ingestion, backend processing, and a dashboard experience for reviewing abnormal events.",
-        architecture:
-          "Flutter client streams ECG data to an API layer that stores and processes events before rendering review modules for clinicians.",
-        techStack: ["Flutter", "FastAPI", "Postgres", "WebSockets"],
-        mediaPlaceholder:
-          "Add patient app screenshots, clinician dashboard panels, and streaming pipeline diagrams.",
-        resultsAndStatus:
-          "Core platform pieces are assembled; active iteration on reliability and reviewer ergonomics.",
+          "An MVP pipeline linking patient-side signal capture to backend processing and clinician event review.",
+        systemArchitecture:
+          "Flutter streaming clients send ECG data to API services with storage and event processing, then dashboard modules support review.",
+        techStack: ["Flutter", "FastAPI", "Postgres", "Cloud Run", "WebSockets"],
+        mediaPlaceholder: "Add patient app screens, event timeline views, and dashboard snapshots.",
+        progress:
+          "MVP pieces are integrated; reliability and event detection thresholds are actively improving.",
         nextSteps:
-          "Refine event thresholds, improve monitoring observability, and expand clinician export workflows.",
+          "Improve observability, harden edge-case stream handling, and expand review tooling.",
       },
     },
     {
       slug: "bansuriai",
       title: "BansuriAI",
-      summary:
-        "Audio ML tutor for bansuri flute players, using pitch and feature extraction to detect off-notes and provide real-time feedback.",
-      shortDescription:
-        "Interactive audio feedback system for instrumental practice and technique correction.",
       status: "Prototype",
-      tags: ["Audio ML", "DSP", "Realtime Feedback", "Education"],
-      links: {
-        github: undefined,
-        liveDemo: undefined,
-        videoDemo: undefined,
-        caseStudy: "/projects/bansuriai",
-      },
+      oneLine: "Audio ML feedback loop for bansuri practice sessions.",
+      description:
+        "Audio ML tutor for bansuri flute players, using pitch and feature extraction to detect off-notes and provide real-time feedback.",
+      tags: ["Audio ML", "Pitch Detection", "Mobile AI", "Music Tech"],
+      links: {},
       caseStudy: {
-        oneLineSummary:
-          "BansuriAI provides immediate note-level feedback during flute practice sessions.",
         problem:
-          "Learners often need high-frequency feedback loops but cannot always access expert guidance in real time.",
+          "Many learners lack immediate feedback loops during solo practice, slowing technique improvement.",
         whyItMatters:
-          "Fast correction cycles can accelerate practice quality and reduce bad technique reinforcement.",
+          "Real-time signal feedback can help musicians correct errors faster and practice more intentionally.",
         whatIBuilt:
-          "A pitch and feature extraction pipeline with feedback cues for off-note detection and session review.",
-        architecture:
-          "Audio capture and processing modules feed inference logic and then return timing-aligned feedback to the learner interface.",
-        techStack: ["Python", "Audio DSP", "Feature Extraction", "ML Inference"],
-        mediaPlaceholder:
-          "Add practice session waveform overlays and demo clips showing realtime feedback.",
-        resultsAndStatus:
-          "Prototype demonstrates core tutoring loop; feedback quality tuning is underway.",
+          "A prototype tutor pipeline that identifies off-notes and returns immediate practice guidance.",
+        systemArchitecture:
+          "Audio capture is processed through feature extraction and pitch tracking, then inference outputs are rendered as feedback cues.",
+        techStack: ["Python", "Audio DSP", "Feature Extraction", "Mobile Integration"],
+        mediaPlaceholder: "Add waveform overlays, note accuracy visualizations, and session clips.",
+        progress:
+          "Core prototype feedback loop is functioning with active tuning for latency and robustness.",
         nextSteps:
-          "Improve latency, expand raga-aware features, and test with broader learner cohorts.",
+          "Improve real-time stability and test with a broader range of players and practice contexts.",
       },
     },
   ] as Project[],
-  reports: [
+  research: [
     {
-      title:
-        "Ground-Truth Augmented DER Mapping for Smallholder Energy Planning",
+      title: "Ground-Truth Augmented DER Mapping for Smallholder Energy Planning",
       type: "Technical Report",
       date: "2026",
       abstractPreview:
-        "A practical framework for combining geospatial baselines with field evidence to improve distributed energy siting confidence across smallholder contexts.",
-      pdfLink: undefined,
-      projectLink: "/projects/dhara-vanara-energy-map",
+        "A systems framing for combining field evidence with geospatial planning signals to prioritize practical DER deployment opportunities.",
+      relatedProject: "Dhara / Vanara Energy Map",
+      links: {},
     },
     {
-      title:
-        "Low-Cost Spectral Signal Capture for Honey Adulteration Screening",
+      title: "Low-Cost Spectral Signal Capture for Honey Adulteration Screening",
       type: "Research Note",
       date: "2026",
       abstractPreview:
-        "Early findings on low-cost NIR signal acquisition and feature pipelines for rapid authenticity risk screening in honey supply workflows.",
-      pdfLink: undefined,
-      projectLink: "/projects/goldenflow",
+        "Early prototype observations on low-cost NIR signal capture and inference workflows for authenticity risk triage.",
+      relatedProject: "GoldenFlow",
+      links: {},
     },
-  ] as Report[],
+  ] as ResearchItem[],
   experience: [
     {
       role: "Founder / Builder",
       organization: "Dhara / Vanara Labs",
       period: "2025 - Present",
-      location: "Remote",
-      summary:
-        "Building climate-focused AI systems for field intelligence, geospatial planning, and execution support.",
-      tags: ["Climate AI", "Geospatial", "Product Build"],
+      summary: "Building geospatial and field-intelligence systems for climate and energy planning.",
+      tags: ["Climate AI", "Geospatial", "Product Engineering"],
     },
     {
       role: "Founder",
       organization: "GoldenFlow Labs",
       period: "2025 - Present",
-      location: "Remote",
-      summary:
-        "Developing AI-assisted authenticity screening workflows that connect sensing signals to decision interfaces.",
-      tags: ["Spectrometry", "Applied ML", "Quality Tech"],
+      summary: "Developing spectral verification workflows for authenticity and product integrity.",
+      tags: ["ML", "Spectrometry", "Verification"],
     },
     {
       role: "AI/ML + Full Stack Builder",
       organization: "Avhita",
       period: "2024 - Present",
-      location: "Remote",
-      summary:
-        "Shipping remote monitoring infrastructure from mobile data capture to backend services and clinician tooling.",
+      summary: "Shipping patient-to-clinician monitoring pipelines and full-stack health product features.",
       tags: ["Healthcare AI", "Streaming", "Full Stack"],
+    },
+    {
+      role: "Builder",
+      organization: "BansuriAI",
+      period: "2024 - Present",
+      summary: "Designing audio ML learning feedback loops for music practice assistance.",
+      tags: ["Audio ML", "DSP", "Realtime Systems"],
     },
     {
       role: "Computer Engineering Student",
       organization: "George Mason University",
       period: "Current",
-      location: "Fairfax, VA",
-      summary:
-        "Focusing on AI systems, software engineering, and building practical products at the hardware-data-software boundary.",
+      summary: "Focusing on applied AI systems, infrastructure, and software-hardware interfaces.",
       tags: ["Computer Engineering", "AI Systems"],
     },
   ] as ExperienceItem[],
-  videos: [
+  demos: [
     {
       title: "Dhara Field-to-Dashboard Demo",
-      description: "Ground evidence capture to map intelligence workflow walkthrough.",
+      description: "Field evidence capture through geospatial scoring and planner dashboard review.",
       embedUrl: undefined,
     },
     {
       title: "GoldenFlow Spectral Prototype Demo",
-      description: "Signal capture and adulteration risk scoring prototype flow.",
-      embedUrl: undefined,
-    },
-    {
-      title: "BansuriAI Pitch Feedback Demo",
-      description: "Realtime off-note detection and feedback loop demonstration.",
+      description: "Capture-to-risk workflow for honey authenticity screening.",
       embedUrl: undefined,
     },
     {
       title: "Avhita ECG Streaming Demo",
-      description: "Patient-to-clinician ECG stream and event review experience.",
+      description: "Continuous ECG stream ingestion and clinician-facing event review.",
+      embedUrl: undefined,
+    },
+    {
+      title: "BansuriAI Pitch Feedback Demo",
+      description: "Realtime note accuracy guidance from audio feature processing.",
       embedUrl: undefined,
     },
   ] as DemoVideo[],
-  posts: [
+  writing: [
     {
       slug: "farm-dossier-pipeline",
       title: "Building a farm dossier pipeline from field data",
       date: "2026-04-01",
-      excerpt:
-        "Notes on structuring collection, validation, and synthesis layers for farm-level intelligence.",
+      excerpt: "How I structured evidence, map context, and scoring into one repeatable workflow.",
       readTime: "6 min",
       body: {
-        intro:
-          "Farm dossiers become useful when field observations, map context, and scoring logic stay tightly linked and auditable.",
+        intro: "Field-to-dashboard products improve quickly when evidence quality and reviewer workflows are designed together.",
         keyPoints: [
-          "Define strict evidence schemas before scaling collection.",
-          "Treat geospatial joins as product logic, not only data plumbing.",
-          "Design reviewer workflows early to reduce downstream rework.",
+          "Use strict evidence schemas to preserve data trust.",
+          "Treat map joins as core product behavior, not just ETL.",
+          "Design review loops with explicit uncertainty signaling.",
         ],
-        closing:
-          "The biggest gains came from tightening feedback loops between field and dashboard teams.",
+        closing: "Operational quality came from connecting data collection habits with product UI decisions.",
       },
     },
     {
       slug: "fastapi-postgres-cloud-run",
       title: "Lessons from deploying FastAPI + Postgres on Cloud Run",
       date: "2026-03-11",
-      excerpt:
-        "Operational notes from packaging backend services for reliability and cost-aware scaling.",
+      excerpt: "Deployment notes for reliable API performance and practical cost control.",
       readTime: "5 min",
       body: {
-        intro:
-          "Cloud Run can be a strong fit for lean applied AI products when service boundaries and startup behavior are tuned.",
+        intro: "Cloud deployment feels simple until startup paths and database behavior are tested under real load.",
         keyPoints: [
-          "Keep cold-start paths minimal and explicit.",
-          "Instrument request latency and failure modes from day one.",
-          "Model database connection behavior under burst traffic.",
+          "Reduce cold-start path complexity.",
+          "Track latency and retries from the first release.",
+          "Model connection pooling with burst traffic assumptions.",
         ],
-        closing:
-          "Deployment quality is mostly about operational clarity, not just shipping containers.",
+        closing: "Small operational disciplines compound quickly in full-stack ML products.",
       },
     },
     {
       slug: "ai-hardware-data-dashboard",
       title: "Designing AI systems that connect hardware, data, and dashboards",
       date: "2026-02-07",
-      excerpt:
-        "A practical framing for physical-world AI products where sensing and software must co-evolve.",
+      excerpt: "A systems view for products built at the signal-to-software boundary.",
       readTime: "7 min",
       body: {
-        intro:
-          "Physical-world verification systems fail when hardware assumptions and dashboard semantics drift apart.",
+        intro: "Physical-world systems break when hardware assumptions are invisible to software operators.",
         keyPoints: [
-          "Make calibration and drift visible in the product UI.",
-          "Version signal pipelines with the same discipline as model code.",
-          "Use human-in-the-loop review to improve trust and model behavior.",
+          "Expose calibration and drift signals in product interfaces.",
+          "Version signal preprocessing alongside model code.",
+          "Use review workflows to balance trust and automation.",
         ],
-        closing:
-          "The best systems bridge raw signal truth to decision-ready software without hiding uncertainty.",
+        closing: "The goal is clear, decision-grade interfaces without hiding real-world uncertainty.",
       },
     },
-  ] as Post[],
+    {
+      slug: "audio-pitch-to-feedback",
+      title: "From audio pitch detection to real-time music feedback",
+      date: "2026-01-18",
+      excerpt: "What changed when turning offline audio analysis into realtime learner guidance.",
+      readTime: "4 min",
+      body: {
+        intro: "Realtime feedback systems require explicit trade-offs between stability, latency, and interpretability.",
+        keyPoints: [
+          "Tuning frame windows affects user-perceived responsiveness.",
+          "Feedback wording matters as much as prediction quality.",
+          "A simple confidence signal can improve user trust.",
+        ],
+        closing: "Musical feedback products are strongest when signal engineering and UX evolve together.",
+      },
+    },
+  ] as WritingPost[],
   contact: {
     email: "your-email@example.com",
-    github: undefined,
-    linkedin: undefined,
+    linkedin: undefined as string | undefined,
+    github: "https://github.com/pranavdamera" as string | undefined,
   },
 };
 
 export const getProjectBySlug = (slug: string) =>
   siteData.projects.find((project) => project.slug === slug);
 
-export const getPostBySlug = (slug: string) =>
-  siteData.posts.find((post) => post.slug === slug);
+export const getWritingPostBySlug = (slug: string) =>
+  siteData.writing.find((post) => post.slug === slug);
