@@ -12,13 +12,15 @@ import { siteData } from "@/data/site";
 export default function Home() {
   return (
     <div className="space-y-16 md:space-y-20">
-      <Hero />
+      <section id="home" className="scroll-mt-24">
+        <Hero />
+      </section>
 
-      <section>
+      <section className="scroll-mt-24">
         <SectionHeader
           eyebrow="Featured Areas"
           title="What I build across domains"
-          description="A balanced portfolio of AI systems and full-stack product engineering across climate, healthcare, verification, and creative ML."
+          description="AI systems and product engineering across climate, healthcare, verification, and creative ML."
         />
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {siteData.featuredAreas.map((area) => (
@@ -30,13 +32,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section className="scroll-mt-24" id="projects">
         <div className="mb-6 flex items-center justify-between gap-3">
-          <SectionHeader eyebrow="Projects" title="Featured projects preview" />
-          <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-zinc-200 hover:text-emerald-200">
-            View all
-            <ArrowRight size={14} />
-          </Link>
+          <SectionHeader eyebrow="Projects" title="Selected projects" />
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           {siteData.projects.map((project) => (
@@ -45,13 +43,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section className="scroll-mt-24" id="research">
         <div className="mb-6 flex items-center justify-between gap-3">
-          <SectionHeader eyebrow="Research" title="Technical reports preview" />
-          <Link href="/research" className="inline-flex items-center gap-2 text-sm text-zinc-200 hover:text-emerald-200">
-            View all
-            <ArrowRight size={14} />
-          </Link>
+          <SectionHeader eyebrow="Research" title="Technical reports and notes" />
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           {siteData.research.map((item) => (
@@ -60,13 +54,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section className="scroll-mt-24" id="demos">
         <div className="mb-6 flex items-center justify-between gap-3">
           <SectionHeader eyebrow="Demos" title="Demo preview" />
-          <Link href="/demos" className="inline-flex items-center gap-2 text-sm text-zinc-200 hover:text-emerald-200">
-            View all
-            <ArrowRight size={14} />
-          </Link>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           {siteData.demos.slice(0, 4).map((video) => (
@@ -75,24 +65,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section className="scroll-mt-24" id="experience">
         <div className="mb-6 flex items-center justify-between gap-3">
           <SectionHeader eyebrow="Experience" title="Timeline preview" />
-          <Link href="/experience" className="inline-flex items-center gap-2 text-sm text-zinc-200 hover:text-emerald-200">
-            View full timeline
-            <ArrowRight size={14} />
-          </Link>
         </div>
         <ExperienceTimeline items={siteData.experience.slice(0, 4)} />
       </section>
 
-      <section>
+      <section className="scroll-mt-24" id="writing">
         <div className="mb-6 flex items-center justify-between gap-3">
           <SectionHeader eyebrow="Writing" title="Build logs preview" />
-          <Link href="/writing" className="inline-flex items-center gap-2 text-sm text-zinc-200 hover:text-emerald-200">
-            View all
-            <ArrowRight size={14} />
-          </Link>
         </div>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {siteData.writing.map((post) => (
@@ -101,15 +83,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-emerald-800/40 bg-emerald-950/20 p-8 text-center md:p-12">
+      <section className="scroll-mt-24 rounded-3xl border border-emerald-800/40 bg-emerald-950/20 p-8 text-center md:p-12" id="contact">
         <h2 className="text-2xl font-semibold text-zinc-100 md:text-3xl">
           Let&apos;s build systems that connect software, intelligence, and the real world.
         </h2>
         <Link
-          href="/contact"
+          href="mailto:pdamera05@gmail.com"
           className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-700/50 bg-emerald-900/30 px-4 py-2 text-sm text-emerald-100 hover:border-emerald-500/70"
         >
-          Contact
+          Email me
           <ArrowRight size={14} />
         </Link>
       </section>

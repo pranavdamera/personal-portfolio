@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { LivingMapBackground } from "@/components/LivingMapBackground";
 import { PageShell } from "@/components/PageShell";
 import "./globals.css";
 
@@ -30,7 +31,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[var(--background)] text-[var(--foreground)]">
-        <div className="pointer-events-none fixed inset-0 bg-[linear-gradient(to_right,rgba(110,231,183,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(110,231,183,0.08)_1px,transparent_1px)] bg-[size:34px_34px] opacity-25" />
+        <LivingMapBackground />
         <div className="relative flex min-h-full flex-col">
           <PageShell>{children}</PageShell>
         </div>

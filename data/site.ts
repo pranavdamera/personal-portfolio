@@ -4,7 +4,7 @@ export type NavigationItem = {
 };
 
 export type LinkItem = {
-  label: "Resume" | "GitHub" | "LinkedIn" | "Email";
+  label: "GitHub" | "LinkedIn" | "Email";
   href?: string;
 };
 
@@ -90,10 +90,9 @@ export const siteData = {
     currentlyBuilding:
       "Dhara / Vanara Energy Map - ground-truth augmented geospatial intelligence for smallholder energy planning.",
     links: [
-      { label: "Resume", href: undefined },
       { label: "GitHub", href: "https://github.com/pranavdamera" },
-      { label: "LinkedIn", href: undefined },
-      { label: "Email", href: "mailto:your-email@example.com" },
+      { label: "LinkedIn", href: "https://linkedin.com/in/psdamera" },
+      { label: "Email", href: "mailto:pdamera05@gmail.com" },
     ] as LinkItem[],
   },
   featuredAreas: [
@@ -367,8 +366,8 @@ export const siteData = {
     },
   ] as WritingPost[],
   contact: {
-    email: "your-email@example.com",
-    linkedin: undefined as string | undefined,
+    email: "pdamera05@gmail.com",
+    linkedin: "https://linkedin.com/in/psdamera" as string | undefined,
     github: "https://github.com/pranavdamera" as string | undefined,
   },
 };

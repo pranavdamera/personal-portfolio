@@ -18,9 +18,9 @@ export function Navbar() {
         </Link>
         <div className="hidden items-center gap-2 md:flex">
           {siteData.navigation.map((item) => {
-            const isActive = item.href === "/"
-              ? pathname === "/"
-              : pathname.startsWith(item.href);
+            const isActive =
+              pathname === item.href ||
+              (item.href !== "/" && pathname.startsWith(`${item.href}/`));
 
             return (
               <Link
