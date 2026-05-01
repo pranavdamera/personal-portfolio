@@ -6,7 +6,7 @@ export default function ProjectsPage() {
   return (
     <div>
       <SectionHeader
-        eyebrow="Projects"
+        eyebrow="Featured Work"
         title="Applied AI and full-stack product work"
         description="A cross-domain portfolio spanning climate and energy intelligence, healthcare systems, physical-world verification, and creative ML."
       />

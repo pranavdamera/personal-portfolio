@@ -4,7 +4,7 @@ export type NavigationItem = {
 };
 
 export type LinkItem = {
-  label: "GitHub" | "LinkedIn" | "Email";
+  label: "Resume" | "GitHub" | "LinkedIn" | "Email";
   href?: string;
 };
 
@@ -33,24 +33,21 @@ export type Project = {
   };
 };
 
-export type ResearchItem = {
-  title: string;
-  type: "Technical Report" | "Research Note" | "Preprint in Progress";
-  date: string;
-  abstractPreview: string;
-  relatedProject: string;
-  links: {
-    pdf?: string;
-    code?: string;
-  };
-};
-
-export type ExperienceItem = {
+/** Work history (left column on /experience) */
+export type WorkExperienceItem = {
   role: string;
   organization: string;
   period: string;
-  summary: string;
-  tags: string[];
+  summary?: string;
+  tags?: string[];
+};
+
+/** Education (right column on /experience) */
+export type EducationItem = {
+  school: string;
+  degree: string;
+  period: string;
+  detail?: string;
 };
 
 export type DemoVideo = {
@@ -62,34 +59,40 @@ export type DemoVideo = {
 export type WritingPost = {
   slug: string;
   title: string;
-  date: string;
   excerpt: string;
+  date: string;
   readTime: string;
-  body: {
-    intro: string;
-    keyPoints: string[];
-    closing: string;
-  };
+};
+
+export type ResearchItem = {
+  title: string;
+  type: "Technical Report" | "Research Note" | "Preprint";
+  date: string;
+  abstract: string;
+  pdfUrl?: string;
 };
 
 export const siteData = {
   navigation: [
     { label: "Home", href: "/" },
     { label: "Projects", href: "/projects" },
-    { label: "Research", href: "/research" },
     { label: "Experience", href: "/experience" },
     { label: "Demos", href: "/demos" },
     { label: "Writing", href: "/writing" },
     { label: "Contact", href: "/contact" },
   ] as NavigationItem[],
   person: {
-    name: "Pranav Damera",
-    title: "Computer Engineering student building AI systems for the physical world.",
+    name: "Your Name",
+    /** Add a headshot at `public/portrait.jpg` and set this to `/portrait.jpg`, or leave undefined for a placeholder. */
+    photoSrc: undefined as string | undefined,
+    title: "Computer Engineering student building AI for the physical world.",
     subtitle:
-      "I build full-stack ML products across climate, healthcare, music, and verification systems - combining data, models, cloud infrastructure, and clean user interfaces.",
+      "Full-stack ML, geospatial intelligence, healthcare AI, and verification systems — real-world signals to usable software.",
     currentlyBuilding:
-      "Dhara / Vanara Energy Map - ground-truth augmented geospatial intelligence for smallholder energy planning.",
+      "Currently building Dhara / Vanara Energy Map — ground-truth augmented geospatial intelligence for energy planning.",
+    resume: undefined as string | undefined,
     links: [
+      { label: "Resume", href: undefined },
       { label: "GitHub", href: "https://github.com/pranavdamera" },
       { label: "LinkedIn", href: "https://linkedin.com/in/psdamera" },
       { label: "Email", href: "mailto:pdamera05@gmail.com" },
@@ -123,7 +126,12 @@ export const siteData = {
       description:
         "Ground-truth augmented geospatial intelligence platform for smallholder farm energy planning, combining field-collected evidence, farm mapping, and site-readiness scoring for DER and agrivoltaic opportunities.",
       tags: ["FastAPI", "PostGIS", "Next.js", "Geospatial ML", "Energy", "Field Data"],
-      links: {},
+      links: {
+        github: "https://github.com/pranavdamera",
+        liveDemo: "/demos",
+        videoDemo: "/demos",
+        report: "/writing",
+      },
       caseStudy: {
         problem:
           "Smallholder energy planning often lacks reliable site-level evidence, making deployment decisions inconsistent and slow.",
@@ -149,7 +157,12 @@ export const siteData = {
       description:
         "AI + NIR spectrometry system for honey authenticity screening, designed to help quality teams detect adulteration risk and create verifiable product integrity records.",
       tags: ["Spectrometry", "ML", "Hardware", "Food Authenticity", "Blockchain"],
-      links: {},
+      links: {
+        github: "https://github.com/pranavdamera",
+        liveDemo: "/demos",
+        videoDemo: "/demos",
+        report: "/writing",
+      },
       caseStudy: {
         problem:
           "Authenticity checks are often expensive and difficult to run frequently across distributed quality workflows.",
@@ -175,7 +188,12 @@ export const siteData = {
       description:
         "Remote cardiac monitoring platform with a Flutter patient app, continuous ECG streaming, FastAPI backend, and clinician dashboard for review and abnormal event detection.",
       tags: ["Flutter", "FastAPI", "ECG", "Healthcare AI", "Cloud Run"],
-      links: {},
+      links: {
+        github: "https://github.com/pranavdamera",
+        liveDemo: "/demos",
+        videoDemo: "/demos",
+        report: "/writing",
+      },
       caseStudy: {
         problem:
           "Remote cardiac monitoring products often struggle with stream reliability and clear clinician review workflows.",
@@ -201,7 +219,12 @@ export const siteData = {
       description:
         "Audio ML tutor for bansuri flute players, using pitch and feature extraction to detect off-notes and provide real-time feedback.",
       tags: ["Audio ML", "Pitch Detection", "Mobile AI", "Music Tech"],
-      links: {},
+      links: {
+        github: "https://github.com/pranavdamera",
+        liveDemo: "/demos",
+        videoDemo: "/demos",
+        report: "/writing",
+      },
       caseStudy: {
         problem:
           "Many learners lack immediate feedback loops during solo practice, slowing technique improvement.",
@@ -220,63 +243,39 @@ export const siteData = {
       },
     },
   ] as Project[],
-  research: [
+  workExperience: [
     {
-      title: "Ground-Truth Augmented DER Mapping for Smallholder Energy Planning",
-      type: "Technical Report",
-      date: "2026",
-      abstractPreview:
-        "A systems framing for combining field evidence with geospatial planning signals to prioritize practical DER deployment opportunities.",
-      relatedProject: "Dhara / Vanara Energy Map",
-      links: {},
+      role: "Computer Engineering Student",
+      organization: "George Mason University",
+      period: "Aug 2023 - Expected May 2027",
+      summary: "Computer engineering degree with focus on AI systems and software engineering.",
     },
-    {
-      title: "Low-Cost Spectral Signal Capture for Honey Adulteration Screening",
-      type: "Research Note",
-      date: "2026",
-      abstractPreview:
-        "Early prototype observations on low-cost NIR signal capture and inference workflows for authenticity risk triage.",
-      relatedProject: "GoldenFlow",
-      links: {},
-    },
-  ] as ResearchItem[],
-  experience: [
     {
       role: "Founder / Builder",
-      organization: "Dhara / Vanara Labs",
-      period: "2025 - Present",
-      summary: "Building geospatial and field-intelligence systems for climate and energy planning.",
-      tags: ["Climate AI", "Geospatial", "Product Engineering"],
+      organization: "GoldenFlow",
+      period: "2024 - Present",
+      summary: "AI + NIR spectrometry verification systems for product authenticity screening.",
     },
     {
-      role: "Founder",
-      organization: "GoldenFlow Labs",
+      role: "Builder",
+      organization: "Dhara / Vanara Energy Map",
       period: "2025 - Present",
-      summary: "Developing spectral verification workflows for authenticity and product integrity.",
-      tags: ["ML", "Spectrometry", "Verification"],
+      summary: "Ground-truth geospatial intelligence workflows for field energy planning.",
     },
     {
       role: "AI/ML + Full Stack Builder",
       organization: "Avhita",
       period: "2024 - Present",
-      summary: "Shipping patient-to-clinician monitoring pipelines and full-stack health product features.",
-      tags: ["Healthcare AI", "Streaming", "Full Stack"],
+      summary: "Remote monitoring platform from ECG stream ingestion to clinician dashboard.",
     },
     {
       role: "Builder",
       organization: "BansuriAI",
       period: "2024 - Present",
-      summary: "Designing audio ML learning feedback loops for music practice assistance.",
-      tags: ["Audio ML", "DSP", "Realtime Systems"],
+      summary: "Audio ML feedback tools for real-time music learning assistance.",
     },
-    {
-      role: "Computer Engineering Student",
-      organization: "George Mason University",
-      period: "Current",
-      summary: "Focusing on applied AI systems, infrastructure, and software-hardware interfaces.",
-      tags: ["Computer Engineering", "AI Systems"],
-    },
-  ] as ExperienceItem[],
+  ] as WorkExperienceItem[],
+  education: [] as EducationItem[],
   demos: [
     {
       title: "Dhara Field-to-Dashboard Demo",
@@ -295,76 +294,46 @@ export const siteData = {
     },
     {
       title: "BansuriAI Pitch Feedback Demo",
-      description: "Realtime note accuracy guidance from audio feature processing.",
+      description: "Real-time note detection and corrective feedback for bansuri practice.",
       embedUrl: undefined,
     },
   ] as DemoVideo[],
   writing: [
     {
-      slug: "farm-dossier-pipeline",
-      title: "Building a farm dossier pipeline from field data",
-      date: "2026-04-01",
-      excerpt: "How I structured evidence, map context, and scoring into one repeatable workflow.",
-      readTime: "6 min",
-      body: {
-        intro: "Field-to-dashboard products improve quickly when evidence quality and reviewer workflows are designed together.",
-        keyPoints: [
-          "Use strict evidence schemas to preserve data trust.",
-          "Treat map joins as core product behavior, not just ETL.",
-          "Design review loops with explicit uncertainty signaling.",
-        ],
-        closing: "Operational quality came from connecting data collection habits with product UI decisions.",
-      },
-    },
-    {
-      slug: "fastapi-postgres-cloud-run",
-      title: "Lessons from deploying FastAPI + Postgres on Cloud Run",
-      date: "2026-03-11",
-      excerpt: "Deployment notes for reliable API performance and practical cost control.",
+      slug: "building-ai-systems-physical-world-data",
+      title: "Building AI systems for physical-world data",
+      excerpt:
+        "How to structure signal capture, model pipelines, and product surfaces into one practical ML system.",
+      date: "2026-05-01",
       readTime: "5 min",
-      body: {
-        intro: "Cloud deployment feels simple until startup paths and database behavior are tested under real load.",
-        keyPoints: [
-          "Reduce cold-start path complexity.",
-          "Track latency and retries from the first release.",
-          "Model connection pooling with burst traffic assumptions.",
-        ],
-        closing: "Small operational disciplines compound quickly in full-stack ML products.",
-      },
     },
     {
-      slug: "ai-hardware-data-dashboard",
-      title: "Designing AI systems that connect hardware, data, and dashboards",
-      date: "2026-02-07",
-      excerpt: "A systems view for products built at the signal-to-software boundary.",
-      readTime: "7 min",
-      body: {
-        intro: "Physical-world systems break when hardware assumptions are invisible to software operators.",
-        keyPoints: [
-          "Expose calibration and drift signals in product interfaces.",
-          "Version signal preprocessing alongside model code.",
-          "Use review workflows to balance trust and automation.",
-        ],
-        closing: "The goal is clear, decision-grade interfaces without hiding real-world uncertainty.",
-      },
+      slug: "farm-dossier-pipeline-field-evidence",
+      title: "Designing a farm dossier pipeline from field evidence",
+      excerpt:
+        "Notes on turning field observations into structured geospatial intelligence for planning.",
+      date: "2026-04-20",
+      readTime: "6 min",
     },
     {
-      slug: "audio-pitch-to-feedback",
-      title: "From audio pitch detection to real-time music feedback",
-      date: "2026-01-18",
-      excerpt: "What changed when turning offline audio analysis into realtime learner guidance.",
+      slug: "fastapi-postgres-cloud-run-lessons",
+      title: "Lessons from deploying FastAPI and Postgres on Cloud Run",
+      excerpt:
+        "Operational lessons on shipping reliable backend infrastructure for ML products.",
+      date: "2026-03-08",
       readTime: "4 min",
-      body: {
-        intro: "Realtime feedback systems require explicit trade-offs between stability, latency, and interpretability.",
-        keyPoints: [
-          "Tuning frame windows affects user-perceived responsiveness.",
-          "Feedback wording matters as much as prediction quality.",
-          "A simple confidence signal can improve user trust.",
-        ],
-        closing: "Musical feedback products are strongest when signal engineering and UX evolve together.",
-      },
+    },
+    {
+      slug: "realtime-bansuri-pitch-feedback-system",
+      title: "Building a real-time pitch feedback system for bansuri",
+      excerpt:
+        "From signal processing assumptions to interaction design for rapid corrective feedback.",
+      date: "2026-02-14",
+      readTime: "5 min",
     },
   ] as WritingPost[],
+  // Hidden for now in UI navbar; keep this for future publication/report support.
+  research: [] as ResearchItem[],
   contact: {
     email: "pdamera05@gmail.com",
     linkedin: "https://linkedin.com/in/psdamera" as string | undefined,
@@ -375,5 +344,5 @@ export const siteData = {
 export const getProjectBySlug = (slug: string) =>
   siteData.projects.find((project) => project.slug === slug);
 
-export const getWritingPostBySlug = (slug: string) =>
-  siteData.writing.find((post) => post.slug === slug);
+export const getWritingBySlug = (slug: string) =>
+  siteData.writing.find((entry) => entry.slug === slug);

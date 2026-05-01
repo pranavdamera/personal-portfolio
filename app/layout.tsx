@@ -1,23 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { LivingMapBackground } from "@/components/LivingMapBackground";
+import { AppStarsBackground } from "@/components/AppStarsBackground";
 import { PageShell } from "@/components/PageShell";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Grounded Intelligence Systems Portfolio",
+  title: "Pranav Damera",
   description:
-    "Computer Engineering student portfolio across AI systems, full-stack ML products, healthcare AI, climate/energy tech, and physical-world verification.",
+    "Computer Engineering student building AI for the physical world — full-stack ML, geospatial intelligence, healthcare AI, and verification systems.",
 };
 
 export default function RootLayout({
@@ -26,15 +15,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full bg-[var(--background)] text-[var(--foreground)]">
-        <LivingMapBackground />
-        <div className="relative flex min-h-full flex-col">
+    <html lang="en" className="h-full antialiased">
+      <body className="min-h-dvh bg-black text-zinc-100">
+        <AppStarsBackground>
           <PageShell>{children}</PageShell>
-        </div>
+        </AppStarsBackground>
       </body>
     </html>
   );

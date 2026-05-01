@@ -7,7 +7,7 @@ type DemoCardProps = {
 
 export function DemoCard({ video }: DemoCardProps) {
   return (
-    <article className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/35">
+    <article className="surface-card node-hover overflow-hidden rounded-2xl">
       {video.embedUrl ? (
         <iframe
           className="h-56 w-full"
@@ -17,13 +17,13 @@ export function DemoCard({ video }: DemoCardProps) {
           allowFullScreen
         />
       ) : (
-        <div className="flex h-56 flex-col items-center justify-center gap-3 bg-zinc-950 text-zinc-500">
-          <PlayCircle size={28} />
+        <div className="flex h-56 flex-col items-center justify-center gap-3 bg-zinc-950/80 text-zinc-500">
+          <PlayCircle size={28} className="text-[#4AA38A]/80" />
           <p className="text-sm">Video coming soon</p>
         </div>
       )}
       <div className="p-5">
-        <h2 className="text-base font-semibold text-zinc-100">{video.title}</h2>
+        <h2 className="text-base font-semibold text-zinc-50">{video.title}</h2>
         <p className="mt-2 text-sm leading-7 text-zinc-400">{video.description}</p>
       </div>
     </article>

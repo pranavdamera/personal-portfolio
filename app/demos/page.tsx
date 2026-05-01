@@ -6,7 +6,7 @@ export default function DemosPage() {
   return (
     <div>
       <SectionHeader
-        eyebrow="Demos"
+        eyebrow="Demo Gallery"
         title="Video demo gallery"
         description="A polished set of walkthrough cards for system behavior, prototype evidence, and product UX."
       />

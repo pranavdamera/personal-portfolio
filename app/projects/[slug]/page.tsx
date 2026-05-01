@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link href="/projects" className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-200">
+      <Link href="/projects" className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-100">
         <ArrowLeft size={14} />
         Back to projects
       </Link>
@@ -48,44 +48,44 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <SectionHeader eyebrow="Project Case Study" title={project.title} description={project.oneLine} />
         <StatusBadge status={project.status} />
       </div>
-      <p className="rounded-2xl border border-zinc-800 bg-zinc-900/35 p-5 text-sm leading-7 text-zinc-300">
+      <p className="surface-card rounded-2xl p-5 text-sm leading-7 text-zinc-300">
         {project.description}
       </p>
-      <section className="mt-8 space-y-7">
+      <section className="surface-card mt-8 space-y-7 rounded-2xl p-5 md:p-6">
         {sections.map((section) => (
           <article key={section.label}>
-            <h2 className="text-lg font-semibold text-zinc-100">{section.label}</h2>
-            <p className="mt-2 text-sm leading-8 text-zinc-300 md:text-base">{section.value}</p>
+            <h2 className="text-lg font-semibold text-zinc-50">{section.label}</h2>
+            <p className="mt-2 text-sm leading-8 text-zinc-400 md:text-base">{section.value}</p>
           </article>
         ))}
       </section>
-      <section className="mt-8">
-        <h2 className="text-lg font-semibold text-zinc-100">Tech stack</h2>
+      <section className="surface-card mt-8 rounded-2xl p-5 md:p-6">
+        <h2 className="text-lg font-semibold text-zinc-50">Tech stack</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {project.caseStudy.techStack.map((tech) => (
             <TechTag key={tech} label={tech} />
           ))}
         </div>
       </section>
-      <section className="mt-8 rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/25 p-6">
-        <h2 className="text-lg font-semibold text-zinc-100">Screenshots / video placeholder</h2>
+      <section className="mt-8 rounded-2xl border border-dashed border-white/12 bg-zinc-950/60 p-6">
+        <h2 className="text-lg font-semibold text-zinc-50">Screenshots / video placeholder</h2>
         <p className="mt-2 text-sm leading-7 text-zinc-400">{project.caseStudy.mediaPlaceholder}</p>
       </section>
-      <section className="mt-8">
-        <h2 className="text-lg font-semibold text-zinc-100">Links</h2>
+      <section className="surface-card mt-8 rounded-2xl p-5 md:p-6">
+        <h2 className="text-lg font-semibold text-zinc-50">Links</h2>
         <div className="mt-4 flex flex-wrap gap-2">
           {links.map((link) =>
             link.href ? (
               <Link
                 key={link.label}
                 href={link.href}
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 px-4 py-2 text-sm text-zinc-200 hover:border-emerald-700/60"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-4 py-2 text-sm text-zinc-100 hover:border-[#4AA38A]/40"
               >
                 {link.label}
                 <ArrowUpRight size={12} />
               </Link>
             ) : (
-              <span key={link.label} className="rounded-full border border-dashed border-zinc-700 px-4 py-2 text-sm text-zinc-500">
+              <span key={link.label} className="rounded-full border border-dashed border-white/12 px-4 py-2 text-sm text-zinc-500">
                 {link.label} coming soon
               </span>
             ),
