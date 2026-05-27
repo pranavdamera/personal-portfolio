@@ -16,7 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-dvh bg-black text-zinc-100">
+      <body className="min-h-dvh bg-[#010120] text-white">
         <AppStarsBackground>
           <PageShell>{children}</PageShell>
         </AppStarsBackground>

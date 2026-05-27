@@ -8,7 +8,7 @@ type NavButtonProps = {
 export function NavButton({ label, href }: NavButtonProps) {
   if (!href) {
     return (
-      <span className="inline-flex min-h-10 items-center rounded-full border border-dashed border-white/15 px-4 py-2 text-sm text-zinc-500">
+      <span className="mono-label inline-flex min-h-10 items-center rounded border border-dashed border-white/15 px-4 py-2 text-zinc-500">
         {label} soon
       </span>
     );
@@ -17,7 +17,7 @@ export function NavButton({ label, href }: NavButtonProps) {
   return (
     <Link
       href={href}
-      className="inline-flex min-h-10 items-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-zinc-200 transition hover:border-[#4AA38A]/40 hover:text-zinc-50"
+      className="mono-label inline-flex min-h-10 items-center rounded border border-white/15 bg-[#313641] px-4 py-2 text-white transition hover:border-[#c8f6f9]/50 hover:bg-white hover:text-black"
     >
       {label}
     </Link>
