@@ -4,7 +4,7 @@ type StatusBadgeProps = {
 
 export function StatusBadge({ status }: StatusBadgeProps) {
   return (
-    <span className="inline-flex items-center rounded-full border border-[#4AA38A]/35 bg-[#4AA38A]/10 px-3 py-1 text-xs font-medium text-[#BFEFDE]">
+    <span className="mono-label inline-flex items-center rounded border border-[#c8f6f9]/30 bg-[#c8f6f9] px-2.5 py-1 text-black">
       {status}
     </span>
   );

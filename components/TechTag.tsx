@@ -4,7 +4,7 @@ type TechTagProps = {
 
 export function TechTag({ label }: TechTagProps) {
   return (
-    <span className="rounded-full border border-white/10 bg-zinc-950/50 px-3 py-1 text-xs text-zinc-300">
+    <span className="mono-label rounded border border-white/10 bg-[#313641]/70 px-2.5 py-1 text-zinc-200">
       {label}
     </span>
   );

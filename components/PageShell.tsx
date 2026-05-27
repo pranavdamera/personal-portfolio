@@ -10,7 +10,7 @@ export function PageShell({ children }: PageShellProps) {
   return (
     <>
       <Navbar />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 md:px-10 md:py-14">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 md:px-10 md:py-12">
         {children}
       </main>
       <Footer />

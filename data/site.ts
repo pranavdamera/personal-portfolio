@@ -82,14 +82,14 @@ export const siteData = {
     { label: "Contact", href: "/contact" },
   ] as NavigationItem[],
   person: {
-    name: "Your Name",
+    name: "Pranav Damera",
     /** Add a headshot at `public/portrait.jpg` and set this to `/portrait.jpg`, or leave undefined for a placeholder. */
     photoSrc: undefined as string | undefined,
     title: "Computer Engineering student building AI for the physical world.",
     subtitle:
       "Full-stack ML, geospatial intelligence, healthcare AI, and verification systems — real-world signals to usable software.",
     currentlyBuilding:
-      "Currently building Dhara / Vanara Energy Map — ground-truth augmented geospatial intelligence for energy planning.",
+      "Currently building Dhara / Vanara Energy Map: field evidence, site scoring, and planning workflows.",
     resume: undefined as string | undefined,
     links: [
       { label: "Resume", href: undefined },

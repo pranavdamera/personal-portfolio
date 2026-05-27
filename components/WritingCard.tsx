@@ -7,13 +7,13 @@ type WritingCardProps = {
 
 export function WritingCard({ post }: WritingCardProps) {
   return (
-    <article className="surface-card rounded-xl p-5">
-      <p className="text-xs text-zinc-500">
+    <article className="light-card node-hover p-5">
+      <p className="mono-label text-[#959494]">
         {post.date} · {post.readTime}
       </p>
-      <h2 className="mt-2 text-lg font-medium text-zinc-100">{post.title}</h2>
-      <p className="mt-3 text-sm leading-7 text-zinc-400">{post.excerpt}</p>
-      <Link href={`/writing/${post.slug}`} className="mt-4 inline-block text-sm text-[#4AA38A] hover:underline">
+      <h2 className="mt-3 text-xl font-medium leading-snug text-black">{post.title}</h2>
+      <p className="mt-3 text-sm leading-7 text-[#55565d]">{post.excerpt}</p>
+      <Link href={`/writing/${post.slug}`} className="mono-label mt-5 inline-block rounded bg-black px-3 py-2 text-white hover:bg-[#313641]">
         Read note
       </Link>
     </article>
