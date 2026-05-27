@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link href="/projects" className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-100">
+      <Link href="/projects" className="mono-label mb-8 inline-flex items-center gap-2 text-zinc-500 hover:text-white">
         <ArrowLeft size={14} />
         Back to projects
       </Link>
@@ -48,44 +48,44 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <SectionHeader eyebrow="Project Case Study" title={project.title} description={project.oneLine} />
         <StatusBadge status={project.status} />
       </div>
-      <p className="surface-card rounded-2xl p-5 text-sm leading-7 text-zinc-300">
+      <p className="surface-card p-5 text-sm leading-7 text-[#b9bac3]">
         {project.description}
       </p>
-      <section className="surface-card mt-8 space-y-7 rounded-2xl p-5 md:p-6">
+      <section className="surface-card mt-8 space-y-7 p-5 md:p-6">
         {sections.map((section) => (
-          <article key={section.label}>
-            <h2 className="text-lg font-semibold text-zinc-50">{section.label}</h2>
-            <p className="mt-2 text-sm leading-8 text-zinc-400 md:text-base">{section.value}</p>
+          <article key={section.label} className="border-b border-white/10 pb-6 last:border-b-0 last:pb-0">
+            <h2 className="mono-label text-[#c8f6f9]">{section.label}</h2>
+            <p className="mt-3 text-sm leading-8 text-[#b9bac3] md:text-base">{section.value}</p>
           </article>
         ))}
       </section>
-      <section className="surface-card mt-8 rounded-2xl p-5 md:p-6">
-        <h2 className="text-lg font-semibold text-zinc-50">Tech stack</h2>
+      <section className="surface-card mt-8 p-5 md:p-6">
+        <h2 className="mono-label text-[#c8f6f9]">Tech stack</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {project.caseStudy.techStack.map((tech) => (
             <TechTag key={tech} label={tech} />
           ))}
         </div>
       </section>
-      <section className="mt-8 rounded-2xl border border-dashed border-white/12 bg-zinc-950/60 p-6">
-        <h2 className="text-lg font-semibold text-zinc-50">Screenshots / video placeholder</h2>
-        <p className="mt-2 text-sm leading-7 text-zinc-400">{project.caseStudy.mediaPlaceholder}</p>
+      <section className="terrain-grid mt-8 rounded border border-dashed border-white/12 bg-[#010120]/70 p-6">
+        <h2 className="mono-label text-[#c8f6f9]">Screenshots / video placeholder</h2>
+        <p className="mt-3 text-sm leading-7 text-[#b9bac3]">{project.caseStudy.mediaPlaceholder}</p>
       </section>
-      <section className="surface-card mt-8 rounded-2xl p-5 md:p-6">
-        <h2 className="text-lg font-semibold text-zinc-50">Links</h2>
+      <section className="surface-card mt-8 p-5 md:p-6">
+        <h2 className="mono-label text-[#c8f6f9]">Links</h2>
         <div className="mt-4 flex flex-wrap gap-2">
           {links.map((link) =>
             link.href ? (
               <Link
                 key={link.label}
                 href={link.href}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-4 py-2 text-sm text-zinc-100 hover:border-[#4AA38A]/40"
+                className="mono-label inline-flex items-center gap-1.5 rounded border border-white/12 px-4 py-2 text-white hover:border-[#c8f6f9]/45"
               >
                 {link.label}
                 <ArrowUpRight size={12} />
               </Link>
             ) : (
-              <span key={link.label} className="rounded-full border border-dashed border-white/12 px-4 py-2 text-sm text-zinc-500">
+              <span key={link.label} className="mono-label rounded border border-dashed border-white/12 px-4 py-2 text-zinc-500">
                 {link.label} coming soon
               </span>
             ),

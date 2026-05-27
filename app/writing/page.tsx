@@ -8,7 +8,7 @@ export default function WritingPage() {
       <SectionHeader
         eyebrow="Writing"
         title="Build logs and technical notes"
-        description="Short notes from projects, deployment, and systems design decisions."
+        description="Short notes from project architecture, data capture, deployment, and design decisions."
       />
       <div className="grid gap-4 md:grid-cols-2">
         {siteData.writing.map((post) => (

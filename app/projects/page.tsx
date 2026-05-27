@@ -6,9 +6,9 @@ export default function ProjectsPage() {
   return (
     <div>
       <SectionHeader
-        eyebrow="Featured Work"
-        title="Applied AI and full-stack product work"
-        description="A cross-domain portfolio spanning climate and energy intelligence, healthcare systems, physical-world verification, and creative ML."
+        eyebrow="Featured work"
+        title="Systems that turn raw signals into usable decisions"
+        description="Selected builds across field evidence, sensor streams, verification workflows, and human-facing review tools."
       />
       <div className="grid gap-5 md:grid-cols-2">
         {siteData.projects.map((project) => (

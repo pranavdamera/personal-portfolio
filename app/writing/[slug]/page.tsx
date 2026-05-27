@@ -21,17 +21,17 @@ export default async function WritingDetailPage({ params }: WritingDetailPagePro
 
   return (
     <article className="mx-auto max-w-3xl">
-      <Link href="/writing" className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-100">
+      <Link href="/writing" className="mono-label mb-8 inline-flex items-center gap-2 text-zinc-500 hover:text-white">
         <ArrowLeft size={14} />
         Back to writing
       </Link>
-      <p className="text-xs uppercase tracking-[0.18em] text-[#4AA38A]">Writing</p>
-      <h1 className="mt-3 text-3xl font-semibold text-zinc-100">{post.title}</h1>
-      <p className="mt-2 text-sm text-zinc-500">
+      <p className="mono-label text-[#c8f6f9]">Writing</p>
+      <h1 className="mt-3 text-4xl font-medium leading-tight text-white">{post.title}</h1>
+      <p className="mono-label mt-3 text-zinc-500">
         {post.date} · {post.readTime}
       </p>
-      <div className="surface-card mt-6 rounded-xl p-6">
-        <p className="text-zinc-300">{post.excerpt}</p>
+      <div className="light-card mt-6 p-6">
+        <p className="leading-8 text-[#55565d]">{post.excerpt}</p>
       </div>
     </article>
   );

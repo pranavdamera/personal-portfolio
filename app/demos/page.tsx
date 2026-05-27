@@ -7,8 +7,8 @@ export default function DemosPage() {
     <div>
       <SectionHeader
         eyebrow="Demo Gallery"
-        title="Video demo gallery"
-        description="A polished set of walkthrough cards for system behavior, prototype evidence, and product UX."
+        title="Prototype walkthroughs"
+        description="System behavior, prototype evidence, and product flows collected in one review surface."
       />
       <div className="grid gap-5 md:grid-cols-2">
         {siteData.demos.map((video) => (
