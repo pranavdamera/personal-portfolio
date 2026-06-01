@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AppStarsBackground } from "@/components/AppStarsBackground";
 import { PageShell } from "@/components/PageShell";
 import "./globals.css";
 
@@ -16,10 +15,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-dvh bg-[#010120] text-white">
-        <AppStarsBackground>
-          <PageShell>{children}</PageShell>
-        </AppStarsBackground>
+      <body className="min-h-dvh bg-background text-foreground">
+        <PageShell>{children}</PageShell>
       </body>
     </html>
   );

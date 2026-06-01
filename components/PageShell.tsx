@@ -8,12 +8,12 @@ type PageShellProps = {
 
 export function PageShell({ children }: PageShellProps) {
   return (
-    <>
+    <div className="flex min-h-dvh flex-col">
       <Navbar />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 md:px-10 md:py-12">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-5 py-10 md:px-8 md:py-16">
         {children}
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
