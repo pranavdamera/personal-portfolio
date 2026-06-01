@@ -10,7 +10,7 @@ export default function ProjectsPage() {
         title="Systems that turn raw signals into usable decisions"
         description="Selected builds across field evidence, sensor streams, verification workflows, and human-facing review tools."
       />
-      <div className="grid gap-5 md:grid-cols-2">
+      <div>
         {siteData.projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}

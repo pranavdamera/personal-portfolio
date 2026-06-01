@@ -8,7 +8,7 @@ export default function ResearchPage() {
         title="Research notes and technical reports"
         description="Research notes and technical reports coming soon."
       />
-      <div className="surface-card p-6 text-sm text-[#b9bac3]">
+      <div className="border-t border-white/10 py-7 text-zinc-500">
         Research notes and technical reports coming soon.
       </div>
     </div>

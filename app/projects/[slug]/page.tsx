@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "@/components/SectionHeader";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TechTag } from "@/components/TechTag";
@@ -39,53 +38,51 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   ];
 
   return (
-    <div className="mx-auto max-w-4xl">
-      <Link href="/projects" className="mono-label mb-8 inline-flex items-center gap-2 text-zinc-500 hover:text-white">
-        <ArrowLeft size={14} />
+    <div>
+      <Link href="/projects" className="quiet-link mb-8 inline-block text-sm">
         Back to projects
       </Link>
       <div className="mb-6">
         <SectionHeader eyebrow="Project Case Study" title={project.title} description={project.oneLine} />
         <StatusBadge status={project.status} />
       </div>
-      <p className="surface-card p-5 text-sm leading-7 text-[#b9bac3]">
+      <p className="border-t border-white/10 pt-6 leading-8 text-zinc-400">
         {project.description}
       </p>
-      <section className="surface-card mt-8 space-y-7 p-5 md:p-6">
+      <section className="mt-10 space-y-8">
         {sections.map((section) => (
-          <article key={section.label} className="border-b border-white/10 pb-6 last:border-b-0 last:pb-0">
-            <h2 className="mono-label text-[#c8f6f9]">{section.label}</h2>
-            <p className="mt-3 text-sm leading-8 text-[#b9bac3] md:text-base">{section.value}</p>
+          <article key={section.label} className="border-t border-white/10 pt-6">
+            <h2 className="text-sm text-zinc-500">{section.label}</h2>
+            <p className="mt-3 leading-8 text-zinc-300">{section.value}</p>
           </article>
         ))}
       </section>
-      <section className="surface-card mt-8 p-5 md:p-6">
-        <h2 className="mono-label text-[#c8f6f9]">Tech stack</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+      <section className="mt-10 border-t border-white/10 pt-6">
+        <h2 className="text-sm text-zinc-500">Tech stack</h2>
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
           {project.caseStudy.techStack.map((tech) => (
             <TechTag key={tech} label={tech} />
           ))}
         </div>
       </section>
-      <section className="terrain-grid mt-8 rounded border border-dashed border-white/12 bg-[#010120]/70 p-6">
-        <h2 className="mono-label text-[#c8f6f9]">Screenshots / video placeholder</h2>
-        <p className="mt-3 text-sm leading-7 text-[#b9bac3]">{project.caseStudy.mediaPlaceholder}</p>
+      <section className="mt-10 border-t border-white/10 pt-6">
+        <h2 className="text-sm text-zinc-500">Screenshots / video</h2>
+        <p className="mt-3 leading-7 text-zinc-500">{project.caseStudy.mediaPlaceholder}</p>
       </section>
-      <section className="surface-card mt-8 p-5 md:p-6">
-        <h2 className="mono-label text-[#c8f6f9]">Links</h2>
-        <div className="mt-4 flex flex-wrap gap-2">
+      <section className="mt-10 border-t border-white/10 pt-6">
+        <h2 className="text-sm text-zinc-500">Links</h2>
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
           {links.map((link) =>
             link.href ? (
               <Link
                 key={link.label}
                 href={link.href}
-                className="mono-label inline-flex items-center gap-1.5 rounded border border-white/12 px-4 py-2 text-white hover:border-[#c8f6f9]/45"
+                className="quiet-link text-sm"
               >
                 {link.label}
-                <ArrowUpRight size={12} />
               </Link>
             ) : (
-              <span key={link.label} className="mono-label rounded border border-dashed border-white/12 px-4 py-2 text-zinc-500">
+              <span key={link.label} className="text-sm text-zinc-600">
                 {link.label} coming soon
               </span>
             ),

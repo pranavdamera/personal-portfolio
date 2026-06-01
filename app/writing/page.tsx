@@ -10,7 +10,7 @@ export default function WritingPage() {
         title="Build logs and technical notes"
         description="Short notes from project architecture, data capture, deployment, and design decisions."
       />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div>
         {siteData.writing.map((post) => (
           <WritingCard key={post.slug} post={post} />
         ))}

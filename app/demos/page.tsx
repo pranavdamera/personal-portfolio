@@ -10,7 +10,7 @@ export default function DemosPage() {
         title="Prototype walkthroughs"
         description="System behavior, prototype evidence, and product flows collected in one review surface."
       />
-      <div className="grid gap-5 md:grid-cols-2">
+      <div>
         {siteData.demos.map((video) => (
           <DemoCard key={video.title} video={video} />
         ))}
