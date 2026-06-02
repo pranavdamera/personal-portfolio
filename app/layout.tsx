@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { PageShell } from "@/components/PageShell";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+});
 
 export const metadata: Metadata = {
   title: "Pranav Damera",
   description:
-    "Computer Engineering student building AI for the physical world — full-stack ML, geospatial intelligence, healthcare AI, and verification systems.",
+    "Computer Engineering student at George Mason University. Founder of GoldenFlow Labs. Building AI at the intersection of sensors, geospatial data, and physical-world intelligence.",
 };
 
 export default function RootLayout({
@@ -14,8 +25,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-dvh bg-background text-foreground">
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <body>
         <PageShell>{children}</PageShell>
       </body>
     </html>
