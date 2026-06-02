@@ -1,20 +1,20 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectCard } from "@/components/ProjectCard";
-import { SectionHeader } from "@/components/SectionHeader";
-import { siteData } from "@/data/site";
+import { GitHubCalendar } from "@/components/GitHubCalendar";
+import { PageTransition } from "@/components/PageTransition";
+import { projects } from "@/data/projects";
+import styles from "./page.module.css";
 
 export default function ProjectsPage() {
   return (
-    <div>
-      <SectionHeader
-        eyebrow="Featured work"
-        title="Systems that turn raw signals into usable decisions"
-        description="Selected builds across field evidence, sensor streams, verification workflows, and human-facing review tools."
-      />
-      <div>
-        {siteData.projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+    <PageTransition>
+      <SectionHeading eyebrow="Selected work" title="Projects" />
+      <GitHubCalendar username="pranavdamera" />
+      <div className={styles.grid}>
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
-    </div>
+    </PageTransition>
   );
 }
