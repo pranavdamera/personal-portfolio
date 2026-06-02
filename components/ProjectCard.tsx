@@ -1,42 +1,96 @@
 import Link from "next/link";
-import { Project } from "@/data/site";
-import { StatusBadge } from "@/components/StatusBadge";
-import { TechTag } from "@/components/TechTag";
+import { YouTubeEmbed } from "./YouTubeEmbed";
+import { Project } from "@/data/projects";
+import styles from "./ProjectCard.module.css";
 
-type ProjectCardProps = {
+interface Props {
   project: Project;
-};
+}
 
-export function ProjectCard({ project }: ProjectCardProps) {
+function getGitHubOGImage(url: string): string | null {
+  const match = url.match(/github\.com\/([^/]+)\/([^/]+)/);
+  if (match) {
+    return `https://opengraph.githubassets.com/main/${match[1]}/${match[2]}`;
+  }
+  return null;
+}
+
+export function ProjectCard({ project }: Props) {
+  const hasYoutube = !!project.youtubeId;
+  const hasPreview = !!project.previewImage;
+  const ogImage =
+    !hasYoutube && !hasPreview && project.githubUrl
+      ? getGitHubOGImage(project.githubUrl)
+      : null;
+
   return (
-    <article className="border-t border-white/10 py-7">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="text-2xl font-medium leading-tight text-white">
-          <Link href={`/projects/${project.slug}`} className="hover:text-zinc-300">
-            {project.title}
+    <article className={styles.card}>
+      {hasYoutube && <YouTubeEmbed videoId={project.youtubeId!} />}
+
+      {!hasYoutube && hasPreview && (
+        <div className={styles.mediaWrapper}>
+          {project.githubUrl ? (
+            <Link href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+              <img
+                src={project.previewImage}
+                alt={project.title}
+                className={styles.previewImg}
+              />
+            </Link>
+          ) : (
+            <img
+              src={project.previewImage}
+              alt={project.title}
+              className={styles.previewImg}
+            />
+          )}
+        </div>
+      )}
+
+      {!hasYoutube && !hasPreview && ogImage && (
+        <div className={styles.mediaWrapper}>
+          <Link href={project.githubUrl!} target="_blank" rel="noopener noreferrer">
+            <img
+              src={ogImage}
+              alt={`${project.title} on GitHub`}
+              className={styles.previewImg}
+            />
           </Link>
-        </h2>
-        <StatusBadge status={project.status} />
-      </div>
-      <p className="mt-3 leading-7 text-zinc-300">{project.oneLine}</p>
-      <p className="mt-3 text-sm leading-7 text-zinc-500">{project.description}</p>
-      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
-        {project.tags.map((tag) => (
-          <TechTag key={tag} label={tag} />
-        ))}
-      </div>
-      <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-        <Link
-          href={`/projects/${project.slug}`}
-          className="quiet-link text-sm"
-        >
-          Case Study
-        </Link>
-        {project.links.github ? (
-          <Link href={project.links.github} className="quiet-link text-sm">
-            GitHub
-          </Link>
-        ) : null}
+        </div>
+      )}
+
+      <div className={styles.content}>
+        <h3 className={styles.title}>{project.title}</h3>
+        <p className={styles.description}>{project.description}</p>
+        <div className={styles.tags}>
+          {project.tags.map((tag) => (
+            <span key={tag} className={styles.tag}>
+              {tag}
+            </span>
+          ))}
+        </div>
+        <div className={styles.links}>
+          {project.githubUrl && (
+            <Link
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.link}
+            >
+              GitHub →
+            </Link>
+          )}
+          {project.liveUrl && (
+            <Link
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.link}
+            >
+              Live Demo →
+            </Link>
+          )}
+        </div>
       </div>
     </article>
   );
