@@ -1,34 +1,51 @@
+"use client";
+
 import Link from "next/link";
-import { siteData } from "@/data/site";
+import { motion } from "motion/react";
+import styles from "./page.module.css";
 
-export default function Home() {
-  const links = [
-    { label: "Projects", href: "/projects" },
-    { label: "Experience", href: "/experience" },
-    { label: "Writing", href: "/writing" },
-    { label: "Contact", href: "/contact" },
-  ];
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.5, delay, ease: "easeOut" as const },
+});
 
+const navButtons = [
+  { label: "Projects", href: "/projects" },
+  { label: "Experience", href: "/experience" },
+  { label: "Contact", href: "/about" },
+  { label: "GitHub ↗", href: "https://github.com/pranavdamera", external: true },
+];
+
+export default function HeroPage() {
   return (
-    <section className="flex min-h-[calc(100dvh-14rem)] flex-col justify-center">
-      <p className="text-sm text-zinc-500">{siteData.person.title}</p>
-      <h1 className="mt-5 max-w-3xl text-5xl font-medium leading-none text-white md:text-7xl">
-        {siteData.person.name}
-      </h1>
-      <p className="mt-6 max-w-2xl text-xl leading-8 text-zinc-300">
-        I build practical AI systems for physical-world data: geospatial planning,
-        healthcare signals, verification workflows, and music feedback.
-      </p>
-      <p className="mt-6 max-w-2xl leading-8 text-zinc-500">
-        {siteData.person.currentlyBuilding}
-      </p>
-      <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
-        {links.map((link) => (
-          <Link key={link.href} href={link.href} className="quiet-link text-sm">
-            {link.label}
+    <section className={styles.hero}>
+      <motion.p className={styles.label} {...fadeUp(0)}>
+        Computer Engineer · Founder · Builder
+      </motion.p>
+
+      <motion.h1 className={styles.name} {...fadeUp(0.3)}>
+        Pranav Damera
+      </motion.h1>
+
+      <motion.p className={styles.tagline} {...fadeUp(0.6)}>
+        Building intelligence at the intersection of sensors, geospatial data,
+        and physical-world AI.
+      </motion.p>
+
+      <motion.div className={styles.buttons} {...fadeUp(0.9)}>
+        {navButtons.map((btn) => (
+          <Link
+            key={btn.href}
+            href={btn.href}
+            target={btn.external ? "_blank" : undefined}
+            rel={btn.external ? "noopener noreferrer" : undefined}
+            className={styles.btn}
+          >
+            {btn.label}
           </Link>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }
