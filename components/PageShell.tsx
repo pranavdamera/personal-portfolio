@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import styles from "./PageShell.module.css";
 
 type PageShellProps = {
   children: ReactNode;
@@ -8,11 +9,9 @@ type PageShellProps = {
 
 export function PageShell({ children }: PageShellProps) {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={styles.shell}>
       <Navbar />
-      <main className="mx-auto w-full max-w-4xl flex-1 px-5 py-10 md:px-8 md:py-16">
-        {children}
-      </main>
+      <main className={styles.main}>{children}</main>
       <Footer />
     </div>
   );
